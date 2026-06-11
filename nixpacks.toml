@@ -3,6 +3,10 @@ php = ["php"]
 
 [variables]
 NIXPACKS_PHP_VERSION = "8.4"
+PHP_VERSION = "8.4"
+
+[phases.setup]
+cmds = ["curl -sSL https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions"]
 
 [phases.build]
-cmds = ["composer install --no-dev --optimize-autoloader"]
+cmds = ["composer install --no-dev --optimize-autoloader --ignore-platform-reqs"]
